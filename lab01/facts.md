@@ -1,0 +1,7 @@
+- General Office: Room CS-12, Ground Floor, Computer Science Block. Open Monday to Friday, 8:00 AM to 4:30 PM.
+- Admissions & Registration Desk: Room CS-14, Ground Floor. Open Monday to Friday, 9:00 AM to 3:30 PM.
+- Academic Advising Office: Room CS-21, First Floor. Walk-in hours are Tuesday and Thursday, 10:00 AM to 1:00 PM.
+- Lab & Computing Support: Room CS-05, Basement. Open Monday to Friday, 8:30 AM to 5:00 PM.
+- Student Records & Transcripts: Room CS-16, Ground Floor. Open Monday, Wednesday, and Friday, 9:30 AM to 2:30 PM.
+- Department Seminar Room: Room CS-30, Second Floor. Used for scheduled seminars and student briefings.
+- Main Contact: Email cs-info@example-ug.edu.gh or visit Room CS-12 during opening hours.
