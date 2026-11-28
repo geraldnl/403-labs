@@ -1,0 +1,3 @@
+What are the four components of a PEAS description?
+Why does a conversational agent need to maintain message history across turns?
+What is the difference between a partially observable environment and a stochastic environment?
