@@ -1,0 +1,35 @@
+Question: I have GHS 1,200. I want 4 bags of rice at GHS 185 each and 3 gallons of oil at GHS 95 each. How much will I have left?
+
+Step 1:
+[BadRequestError: litellm.BadRequestError: GroqException - {"error":{"message":"Parsing failed. The model generated output that could not be parsed. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"output_parse_failed","failed_generation":"We need to compute total cost: 4*185 + 3*95. Then subtract from 1200. Use"}}
+]
+Observation: Invalid format. Reply in plain text using:
+Thought: <reasoning>
+Action: calculator | wiki_lookup | finish
+Action Input: <input>
+
+Step 2:
+[BadRequestError: litellm.BadRequestError: GroqException - {"error":{"message":"Tool choice is none, but model called a tool","type":"invalid_request_error","code":"tool_use_failed","failed_generation":"{\"name\": \"assistant\u003c|channel|\u003efinal\", \"arguments\": Thought: Calculate total cost of rice and oil, then subtract from GHS 1,200.  \nAction: calculator  \nAction Input: 4*185 + 3*95}"}}
+]
+Observation: Invalid format. Reply in plain text using:
+Thought: <reasoning>
+Action: calculator | wiki_lookup | finish
+Action Input: <input>
+
+Step 3:
+Thought: Calculate total cost of rice and oil, then subtract from initial amount to find remaining balance.  
+Action: calculator  
+Action Input: 1200 - (4*185 + 3*95)
+Observation: 175
+
+Step 4:
+Thought: The user has GHS 1,200.  
+- Rice: 4 × GHS 185 = GHS 740  
+- Oil: 3 × GHS 95 = GHS 285  
+Total spent: GHS 740 + GHS 285 = GHS 1,025  
+Remaining: GHS 1,200 – GHS 1,025 = GHS 175  
+
+Action: finish  
+Action Input: You will have GHS 175 left.
+
+Final Answer: You will have GHS 175 left.

@@ -1,0 +1,22 @@
+Question: Look up Nonexistent Makola Spice Vault 99999 on Wikipedia.
+
+Step 1:
+[BadRequestError: litellm.BadRequestError: GroqException - {"error":{"message":"Tool choice is none, but model called a tool","type":"invalid_request_error","code":"tool_use_failed","failed_generation":"{\"name\": \"assistant\", \"arguments\": Thought: The user wants a Wikipedia lookup for a nonexistent page. We should perform a wiki_lookup action.Action: wiki_lookup\nAction Input: Nonexistent Makola Spice Vault 99999}"}}
+]
+Observation: Invalid format. Reply in plain text using:
+Thought: <reasoning>
+Action: calculator | wiki_lookup | finish
+Action Input: <input>
+
+Step 2:
+Thought: The user wants to look up a Wikipedia page titled "Nonexistent Makola Spice Vault 99999".  
+Action: wiki_lookup  
+Action Input: Nonexistent Makola Spice Vault 99999
+Observation: No Wikipedia page found for 'Nonexistent Makola Spice Vault 99999'.
+
+Step 3:
+Thought: The requested Wikipedia page does not exist.  
+Action: finish  
+Action Input: No Wikipedia page found for 'Nonexistent Makola Spice Vault 99999'.
+
+Final Answer: No Wikipedia page found for 'Nonexistent Makola Spice Vault 99999'.

@@ -1,0 +1,50 @@
+Question: Look up Ghana on Wikipedia, and calculate 1200 - (4*185 + 3*95).
+
+Step 1:
+Thought: The user wants to look up Ghana on Wikipedia and then perform a calculation.  
+Action: wiki_lookup  
+Action Input: Ghana
+Observation: Ghana, officially the Republic of Ghana, is a country in West Africa. It is situated with the Gulf of Guinea and the Atlantic Ocean to the south, and shares borders with Ivory Coast to the west, Burkina Faso to the north, and Togo to the east. Ghana covers an area of 239,567 km2 (92,497 sq mi), spanning various ecologies, from coastal savannas to tropical rainforests. With over 35 million inhabitants, Ghana is the thirteenth-most populous country in Africa, and the second-most populous country in West Africa. The capital and most populous city is Accra.
+
+Step 2:
+[BadRequestError: litellm.BadRequestError: GroqException - {"error":{"message":"Parsing failed. The model generated output that could not be parsed. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"output_parse_failed","failed_generation":"We need to calculate 1200 - (4*185 + 3*95)."}}
+]
+Observation: Invalid format. Reply in plain text using:
+Thought: <reasoning>
+Action: calculator | wiki_lookup | finish
+Action Input: <input>
+
+Step 3:
+[BadRequestError: litellm.BadRequestError: GroqException - {"error":{"message":"Tool choice is none, but model called a tool","type":"invalid_request_error","code":"tool_use_failed","failed_generation":"{\"name\": \"assistant\", \"arguments\": {\"Thought\":\"We need to perform a wiki lookup for Ghana.\",\"Action\":\"wiki_lookup\",\"Action Input\":\"Ghana\"}}"}}
+]
+Observation: Invalid format. Reply in plain text using:
+Thought: <reasoning>
+Action: calculator | wiki_lookup | finish
+Action Input: <input>
+
+Step 4:
+[BadRequestError: litellm.BadRequestError: GroqException - {"error":{"message":"Tool choice is none, but model called a tool","type":"invalid_request_error","code":"tool_use_failed","failed_generation":"{\"name\": \"assistant\", \"arguments\": {\"Thought\":\"We need to calculate 1200 - (4*185 + 3*95).\",\"Action\":\"calculator\",\"Action Input\":\"1200 - (4*185 + 3*95)\"}}"}}
+]
+Observation: Invalid format. Reply in plain text using:
+Thought: <reasoning>
+Action: calculator | wiki_lookup | finish
+Action Input: <input>
+
+Step 5:
+[BadRequestError: litellm.BadRequestError: GroqException - {"error":{"message":"Tool choice is none, but model called a tool","type":"invalid_request_error","code":"tool_use_failed","failed_generation":"{\"name\": \"assistant\u003c|channel|\u003efinal\", \"arguments\": Thought: The user wants to look up Ghana on Wikipedia and then perform a calculation.  \nAction: wiki_lookup  \nAction Input: Ghana}"}}
+]
+Observation: Invalid format. Reply in plain text using:
+Thought: <reasoning>
+Action: calculator | wiki_lookup | finish
+Action Input: <input>
+
+Step 6:
+[BadRequestError: litellm.BadRequestError: GroqException - {"error":{"message":"Tool choice is none, but model called a tool","type":"invalid_request_error","code":"tool_use_failed","failed_generation":"{\"name\": \"assistant\", \"arguments\": {\"Thought\":\"Need to look up Ghana on Wikipedia\",\"Action\":\"wiki_lookup\",\"Action Input\":\"Ghana\"}}"}}
+]
+Observation: Invalid format. Reply in plain text using:
+Thought: <reasoning>
+Action: calculator | wiki_lookup | finish
+Action Input: <input>
+
+
+Final Answer: Stopped after reaching max_steps (6).

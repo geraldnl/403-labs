@@ -1,0 +1,16 @@
+Question: Give a polite one-sentence greeting to a customer at Makola Market.
+
+Step 1:
+[BadRequestError: litellm.BadRequestError: GroqException - {"error":{"message":"Tool choice is none, but model called a tool","type":"invalid_request_error","code":"tool_use_failed","failed_generation":"{\"name\": \"assistant\", \"arguments\": {\"Thought\":\"Need to give a polite one-sentence greeting. No calculation or lookup needed. Just finish.\"}}"}}
+]
+Observation: Invalid format. Reply in plain text using:
+Thought: <reasoning>
+Action: calculator | wiki_lookup | finish
+Action Input: <input>
+
+Step 2:
+Thought: The user requests a polite one-sentence greeting for a customer at Makola Market.  
+Action: finish  
+Action Input: "Good day! Welcome to Makola Market—how can I help you today?"
+
+Final Answer: "Good day! Welcome to Makola Market—how can I help you today?"
