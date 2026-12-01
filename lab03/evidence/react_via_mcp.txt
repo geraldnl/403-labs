@@ -1,0 +1,22 @@
+Question: Do we have amoxicillin 500mg in stock?
+
+Step 1:
+Thought: Recovered MCP tool call from API error.
+Action: check_stock
+Action Input: {"item": "amoxicillin", "strength": "500mg"}
+[Recovered from Groq tool_use_failed]
+Observation: {
+  "item": "Amoxicillin",
+  "strength": "500mg",
+  "form": "capsules (pack of 21)",
+  "quantity": "40",
+  "unit_price_ghs": "35.00",
+  "expiry_date": "2028-01-01"
+}
+
+Step 2:
+Thought: Provide a concise confirmation of stock availability and quantity.  
+Action: finish  
+Action Input: Yes, we have 40 packs of Amoxicillin 500 mg in stock.
+
+Final Answer: Yes, we have 40 packs of Amoxicillin 500 mg in stock.
