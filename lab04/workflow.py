@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from typing import Literal, TypedDict
 from dotenv import load_dotenv
 from litellm import completion
@@ -6,6 +7,9 @@ from langgraph.graph import StateGraph, START, END
 
 load_dotenv()
 MODEL = os.getenv("LLM_MODEL") or "groq/openai/gpt-oss-20b"
+
+SKILL_DIR = Path(__file__).resolve().parent / "skills" / "complaint-reply"
+USE_SKILL = True
 
 Category = Literal["billing", "network", "account", "other"]
 Sentiment = Literal["positive", "neutral", "negative", "angry"]
@@ -38,6 +42,15 @@ def llm(system: str, user: str) -> str:
         ],
     )
     return (resp.choices[0].message.content or "").strip()
+
+
+def load_skill_context() -> str:
+    skill_path = SKILL_DIR / "SKILL.md"
+    policy_path = SKILL_DIR / "references" / "policy.md"
+    skill_text = skill_path.read_text(encoding="utf-8") if skill_path.exists() else ""
+    policy_text = policy_path.read_text(encoding="utf-8") if policy_path.exists() else ""
+    parts = [p for p in (skill_text.strip(), policy_text.strip()) if p]
+    return "\n\n---\n\n".join(parts)
 
 
 CLASSIFY_SYSTEM = """You classify customer complaints for NetLink Ghana (an internet service provider).
@@ -149,7 +162,12 @@ def draft(state: State) -> dict:
         f"Assigned Team: {state.get('team', 'Customer Relations & Escalations')}\n"
         f"Next Steps: {state.get('next_steps', '')}"
     )
-    return {"reply": llm(DRAFT_SYSTEM, user_prompt)}
+    if USE_SKILL:
+        skill_ctx = load_skill_context()
+        system_prompt = f"{DRAFT_SYSTEM}\n\n---\n\n{skill_ctx}" if skill_ctx else DRAFT_SYSTEM
+    else:
+        system_prompt = DRAFT_SYSTEM
+    return {"reply": llm(system_prompt, user_prompt)}
 
 
 def check(state: State) -> dict:
@@ -244,28 +262,11 @@ def build_graph():
 if __name__ == "__main__":
     app = build_graph()
 
-    normal_res = app.invoke({
+    res = app.invoke({
         "complaint": "My fiber internet has been down since 6am and nobody is picking calls.",
         "revisions": 0,
     })
-    print("=== Normal Run ===")
-    print("Category:", normal_res.get("category"), "| Sentiment:", normal_res.get("sentiment"))
-    print("Verdict:", normal_res.get("verdict"), "| Revisions:", normal_res.get("revisions"))
-    print("Reply:\n", normal_res.get("reply"), "\n")
-
-    # Temporarily weaken draft prompt to force FAIL -> revise -> check
-    orig_draft_system = DRAFT_SYSTEM
-    DRAFT_SYSTEM = (
-        "Write a very short one-line note saying your request was noted. "
-        "Do not include a ticket number, apology, or timeframe."
-    )
-    try:
-        forced_res = app.invoke({
-            "complaint": "I paid GHS 250 via MoMo yesterday but my account still shows unpaid.",
-            "revisions": 0,
-        })
-        print("=== Forced FAIL -> Revise -> Check Run ===")
-        print("Verdict:", forced_res.get("verdict"), "| Revisions:", forced_res.get("revisions"))
-        print("Final Reply:\n", forced_res.get("reply"))
-    finally:
-        DRAFT_SYSTEM = orig_draft_system
+    print("USE_SKILL:", USE_SKILL)
+    print("Category:", res.get("category"), "| Sentiment:", res.get("sentiment"))
+    print("Verdict:", res.get("verdict"), "| Revisions:", res.get("revisions"))
+    print("Reply:\n", res.get("reply"))
