@@ -79,8 +79,92 @@ def sentiment(state: State) -> dict:
             return {"sentiment": label}
     return {"sentiment": "neutral"}
 
+def billing(state: State) -> dict:
+    return {
+        "team": "Billing & Payments Team",
+        "next_steps": (
+            "Verify transaction/invoice status in the billing ledger, reconcile any MoMo "
+            "or card payment reference, and confirm applicable policy credits within 24 hours."
+        ),
+    }
+
+
+def network(state: State) -> dict:
+    return {
+        "team": "Network Operations (NOC)",
+        "next_steps": (
+            "Run line/ONT diagnostics, check for active fiber outages or cell/node faults in "
+            "the customer's area, and schedule field technician dispatch if needed within 12–24 hours."
+        ),
+    }
+
+
+def account(state: State) -> dict:
+    return {
+        "team": "Account & Subscriber Support",
+        "next_steps": (
+            "Verify account ownership details, apply requested profile/contact/plan updates, "
+            "and confirm completion to the customer within 12 hours."
+        ),
+    }
+
+
+def other(state: State) -> dict:
+    return {
+        "team": "Customer Relations & Escalations",
+        "next_steps": (
+            "Log the general enquiry, feedback, or escalation and assign a specialist "
+            "reviewer to respond within 24 hours."
+        ),
+    }
+
+def route_by_category(state: State) -> str:
+    cat = state.get("category", "other")
+    return cat if cat in VALID_CATEGORIES else "other"
+
+
+def build_graph():
+    g = StateGraph(State)
+
+    g.add_node("classify", classify)
+    g.add_node("sentiment", sentiment)
+    g.add_node("join", lambda state: {})
+    g.add_node("billing", billing)
+    g.add_node("network", network)
+    g.add_node("account", account)
+    g.add_node("other", other)
+
+    # Parallelisation from START into classify and sentiment, then join
+    g.add_edge(START, "classify")
+    g.add_edge(START, "sentiment")
+    g.add_edge(["classify", "sentiment"], "join")
+
+    # Routing by category to the matching team node
+    g.add_conditional_edges(
+        "join",
+        route_by_category,
+        {
+            "billing": "billing",
+            "network": "network",
+            "account": "account",
+            "other": "other",
+        },
+    )
+
+    for team_node in ("billing", "network", "account", "other"):
+        g.add_edge(team_node, END)
+
+    return g.compile()
+
+
 
 if __name__ == "__main__":
+    app = build_graph()
+
+    print("=== Mermaid Graph ===")
+    print(app.get_graph().draw_mermaid())
+    print("=====================\n")
+
     sample_complaints = [
         "My fiber internet has been down since 6am and nobody is picking calls.",
         "I paid GHS 250 via MoMo yesterday but my account still shows unpaid.",
@@ -88,9 +172,9 @@ if __name__ == "__main__":
     ]
 
     for idx, text in enumerate(sample_complaints, start=1):
-        state: State = {"complaint": text}
-        cat_res = classify(state)
-        sent_res = sentiment(state)
+        result = app.invoke({"complaint": text})
         print(f"Sample {idx}: {text}")
-        print(f"  -> category:  {cat_res['category']}")
-        print(f"  -> sentiment: {sent_res['sentiment']}\n")
+        print(f"  -> category:   {result.get('category')}")
+        print(f"  -> sentiment:  {result.get('sentiment')}")
+        print(f"  -> team:       {result.get('team')}")
+        print(f"  -> next_steps: {result.get('next_steps')}\n")
