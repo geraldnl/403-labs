@@ -1,8 +1,10 @@
 import os
+import time
 from pathlib import Path
 from typing import Literal, TypedDict
 from dotenv import load_dotenv
 from litellm import completion
+from litellm.exceptions import RateLimitError
 from langgraph.graph import StateGraph, START, END
 
 load_dotenv()
@@ -33,15 +35,23 @@ def llm(system: str, user: str) -> str:
     model_name = os.getenv("LLM_MODEL") or MODEL
     if not model_name:
         raise RuntimeError("LLM_MODEL is not set in .env or environment.")
-    resp = completion(
-        model=model_name,
-        temperature=0,
-        messages=[
-            {"role": "system", "content": system},
-            {"role": "user", "content": user},
-        ],
-    )
-    return (resp.choices[0].message.content or "").strip()
+
+    backoffs = [2, 4, 8]
+    for attempt in range(len(backoffs) + 1):
+        try:
+            resp = completion(
+                model=model_name,
+                temperature=0,
+                messages=[
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": user},
+                ],
+            )
+            return (resp.choices[0].message.content or "").strip()
+        except RateLimitError:
+            if attempt == len(backoffs):
+                raise
+            time.sleep(backoffs[attempt])
 
 
 def load_skill_context() -> str:
@@ -223,7 +233,6 @@ def build_graph():
     g.add_node("check", check)
     g.add_node("revise", revise)
 
-    # Parallelisation -> join -> routing
     g.add_edge(START, "classify")
     g.add_edge(START, "sentiment")
     g.add_edge(["classify", "sentiment"], "join")
@@ -239,13 +248,11 @@ def build_graph():
         },
     )
 
-    # Chaining: team -> draft -> check
     for team_node in ("billing", "network", "account", "other"):
         g.add_edge(team_node, "draft")
 
     g.add_edge("draft", "check")
 
-    # Evaluator-optimizer loop (capped at 1 revision)
     g.add_conditional_edges(
         "check",
         route_after_check,
@@ -259,9 +266,10 @@ def build_graph():
     return g.compile()
 
 
-if __name__ == "__main__":
-    app = build_graph()
+app = build_graph()
 
+
+if __name__ == "__main__":
     res = app.invoke({
         "complaint": "My fiber internet has been down since 6am and nobody is picking calls.",
         "revisions": 0,
