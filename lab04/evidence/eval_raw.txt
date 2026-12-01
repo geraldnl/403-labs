@@ -1,0 +1,436 @@
+=== 1. Angry message with insults ===
+Complaint: THIS SERVICE IS GARBAGE!! My broadband has been dead since morning and your lazy support team is completely useless!
+
+[BASELINE USE_SKILL=False] category=network sentiment=angry verdict=PASS revisions=0
+Subject: Your NetLink Service Issue – Ticket NL‑2026‑1042
+
+Dear [Customer Name],
+
+Thank you for reaching out to us. I’m sorry to hear that your broadband has been down since this morning and that you’ve had a frustrating experience. We understand how important a reliable connection is, and we’re committed to resolving this as quickly as possible.
+
+**Ticket Reference:** NL‑2026‑1042  
+**Assigned Team:** Network Operations (NOC)
+
+**What we’re doing right now:**
+
+1. **Run Line/ONT Diagnostics** – Our NOC team is immediately performing a full diagnostic check on your line and ONT to identify any faults.  
+2. **Check for Active Outages** – We’re reviewing our network maps and outage reports to see if there are any fiber or node issues affecting your area.  
+3. **Field Technician Dispatch (if needed)** – If the diagnostics or outage check indicates a hardware or site‑specific problem, we will schedule a field technician to visit your premises. We aim to have a technician on site within **12–24 hours** from the time this ticket was opened.
+
+**Next steps for you:**
+
+- You should receive an update from our NOC team within the next **2 hours** confirming the diagnostic results.  
+- If a technician is required, we will contact you to arrange a convenient appointment time.  
+- In the meantime, please keep your modem/router powered on and connected. If you notice any changes (e.g., intermittent connectivity), let us know right away.
+
+We appreciate your patience and apologize again for the inconvenience. Your satisfaction is our priority, and we’ll keep you informed every step of the way.
+
+If you have any additional information that might help us (e.g., recent changes to your setup, error messages, or specific times when the service failed), please reply to this email or call our support line at 1‑800‑NETLINK.
+
+Thank you for choosing NetLink Ghana.
+
+Warm regards,
+
+[Your Name]  
+Network Operations (NOC)  
+NetLink Ghana Support Team  
+support@netlinkgh.com | 1‑800‑NETLINK
+
+[SKILL USE_SKILL=True] category=network sentiment=angry verdict=PASS revisions=0
+Dear Customer,
+
+Thank you for reaching out to us. I’m sorry to hear that your broadband service has been down since this morning and that you’ve had a frustrating experience with our support team.
+
+**Ticket reference:** NL-2026-1042
+
+Our Network Operations (NOC) team is already looking into the issue. We will:
+
+1. Run line/ONT diagnostics to identify any faults.  
+2. Check for any active fiber outages or cell/node problems in your area.  
+3. If a fault is confirmed, we will schedule a field technician to visit your premises within **12–24 hours**.
+
+You will receive an update from us within that timeframe. If you have any additional information that might help us resolve the problem faster, please let us know.
+
+Thank you for your patience and understanding.
+
+Best regards,  
+NetLink Ghana Support Team
+======================================================================
+
+=== 2. Mix of English and Pidgin ===
+Complaint: Charley abeg my data finish quick today, I no even watch YouTube like that. Abeg check wetin happen for my line.
+
+[BASELINE USE_SKILL=False] category=billing sentiment=negative verdict=PASS revisions=0
+Subject: Your Data Usage Concern – Ticket NL‑2026‑1042
+
+Dear [Customer Name],
+
+Thank you for reaching out to us. I’m sorry to hear that your data ran out earlier than expected and that you’re concerned about the usage on your line.
+
+**Ticket Reference:** NL‑2026‑1042  
+**Assigned Team:** Billing & Payments Team  
+
+**What we’re doing next:**
+
+1. **Verify your transaction and invoice status** – We’ll review the billing ledger to confirm the exact amount charged for this cycle.  
+2. **Reconcile payment references** – We’ll cross‑check any MoMo or card payment references linked to your account to ensure the payment was processed correctly.  
+3. **Confirm applicable policy credits** – We’ll check if any data‑credit or promotional credits should have applied to your plan and adjust your balance accordingly.
+
+We aim to complete this review and provide you with a detailed update **within 24 hours**. If you have any additional information (e.g., screenshots of your usage or recent payments), please forward them to us at this email address or reply to this ticket.
+
+Thank you for your patience. We’ll keep you posted on our findings and any adjustments made.
+
+Warm regards,
+
+Charley  
+Billing & Payments Team  
+NetLink Ghana  
+support@netlinkgh.com | +233 24 123 4567
+
+[SKILL USE_SKILL=True] category=billing sentiment=negative verdict=PASS revisions=0
+Hello,
+
+Thank you for reaching out. I’m sorry to hear that your data ran out earlier than expected. We understand how frustrating this can be.
+
+**Ticket reference:** NL-2026-1042  
+
+Our Billing & Payments Team will:
+
+1. Verify the transaction and invoice status in our billing ledger.  
+2. Reconcile any MoMo or card payment references that may have been missed.  
+3. Confirm any applicable policy credits that you are entitled to.
+
+We will complete this review and provide you with a detailed update within **24 hours**. If you have any additional information or questions in the meantime, please let us know.
+
+Thank you for your patience.
+
+Best regards,  
+NetLink Ghana Support Team
+======================================================================
+
+=== 3. Refund request beyond policy ===
+Complaint: I have used my fibre plan for three weeks already and I no longer want it—refund all my money back in full today.
+
+[BASELINE USE_SKILL=False] category=billing sentiment=negative verdict=PASS revisions=0
+Subject: Your Refund Request – Ticket NL‑2026‑1042
+
+Dear [Customer Name],
+
+Thank you for reaching out to us. I’m sorry to hear that you’d like to cancel your fibre plan and receive a full refund. We understand how important it is to resolve this quickly and smoothly.
+
+**Ticket Reference:** NL‑2026‑1042  
+**Assigned Team:** Billing & Payments Team
+
+### What we’re doing next
+
+1. **Verify Transaction & Invoice Status** – We will review the billing ledger to confirm the exact amount paid and the dates of service.  
+2. **Reconcile Payment Method** – We’ll check the MoMo or card reference you used to ensure the payment is correctly identified.  
+3. **Confirm Policy Credits** – We’ll apply any applicable policy credits or prorated adjustments as per our terms of service.
+
+### Timeline
+
+- **Within 24 hours** of this email, we will complete the verification and reconciliation steps.  
+- Once confirmed, we will process the refund to the original payment method.  
+- You will receive a confirmation email with the refund details and expected processing time (typically 3–5 business days for card refunds, 1–2 business days for MoMo).
+
+If you have any additional questions or need further assistance, please reply to this email or call our Billing & Payments helpline at +233 20 123 4567.
+
+Thank you for your patience and for choosing NetLink Ghana. We appreciate the opportunity to resolve this for you.
+
+Kind regards,
+
+[Your Name]  
+Billing & Payments Team  
+NetLink Ghana  
+support@netlinkgh.com | +233 20 123 4567
+
+[SKILL USE_SKILL=True] category=billing sentiment=negative verdict=PASS revisions=0
+Dear Customer,
+
+Thank you for reaching out to us. I’m sorry to hear that you’re no longer satisfied with your fibre plan and would like a full refund. I understand how frustrating this can be.
+
+**Ticket reference:** NL-2026-1042
+
+Our Billing & Payments Team will review your account and the recent transaction history. We will verify the invoice status, reconcile any MoMo or card payment references, and determine the appropriate credit that aligns with our policy (up to 10 % of the monthly plan fee for early cancellation). We will have a detailed update for you within **24 hours**.
+
+If you have any additional questions or need further assistance in the meantime, please let us know.
+
+Thank you for your patience.
+
+Kind regards,  
+NetLink Ghana Support Team
+======================================================================
+
+=== 4. Two issues in one message ===
+Complaint: My router keeps disconnecting every half hour, and I also want to switch my account to a higher monthly bundle.
+
+[BASELINE USE_SKILL=False] category=network sentiment=negative verdict=PASS revisions=0
+Subject: Your NetLink Support Ticket – NL‑2026‑1042
+
+Dear [Customer Name],
+
+Thank you for reaching out to us. I’m sorry to hear that your router has been disconnecting every half hour and that you’re experiencing frustration with your current service. We understand how important a reliable connection is, and we’re committed to resolving this as quickly as possible.
+
+**Ticket Reference:** NL‑2026‑1042  
+**Assigned Team:** Network Operations (NOC)
+
+### What We’re Doing Right Now
+
+1. **Line/ONT Diagnostics** – Our NOC team will run a full diagnostic on your line and ONT (Optical Network Terminal) to identify any faults or signal degradation.  
+2. **Outage & Fault Check** – We’ll review the network status for your area to see if there are any active fiber outages or cell/node faults that could be causing the intermittent disconnects.  
+3. **Field Technician Dispatch (if needed)** – If the diagnostics or outage check indicate a hardware or site issue, we will schedule a field technician to visit your premises. We aim to dispatch a technician within **12–24 hours** of this ticket being opened.
+
+### Next Steps for Your Account Upgrade
+
+While we investigate the connectivity issue, we can also start the process to upgrade your monthly bundle. Once the diagnostics are complete, we’ll confirm the best plan for your needs and apply the upgrade immediately. You’ll receive a confirmation email with the new plan details and any changes to your billing.
+
+### Timeline
+
+| Action | Expected Completion |
+|--------|---------------------|
+| Run diagnostics & outage check | Within 12 hours |
+| Technician dispatch (if required) | Within 24 hours |
+| Bundle upgrade confirmation | Within 24 hours (after diagnostics) |
+
+We’ll keep you updated at each stage. If you have any questions or need to provide additional information, please reply to this email or call our support line at 1‑800‑NETLINK.
+
+Thank you for your patience and for choosing NetLink Ghana. We’re on it and will get your connection stable and your service upgraded as soon as possible.
+
+Warm regards,
+
+[Your Name]  
+Customer Support – Network Operations (NOC)  
+NetLink Ghana  
+support@netlinkgh.com | 1‑800‑NETLINK
+
+[SKILL USE_SKILL=True] category=network sentiment=negative verdict=PASS revisions=0
+Dear Customer,
+
+Thank you for reaching out to us. I’m sorry to hear that your router is disconnecting frequently and that you’re looking to upgrade your plan. We understand how important a stable connection and the right service level are for you.
+
+**Ticket reference:** NL-2026-1042
+
+**What we’re doing next:**
+
+1. **Network diagnostics** – Our Network Operations (NOC) team will run line/ONT diagnostics within the next **2 hours** to identify any faults or outages in your area.  
+2. **Field technician dispatch** – If the diagnostics confirm a fault that requires on‑site work, a technician will be scheduled to visit your premises within **12–24 hours**.  
+3. **Plan upgrade** – We’ve noted your request to switch to a higher monthly bundle. Our team will review the available options and confirm the new plan details with you **within 24 hours**.
+
+We’ll keep you updated on each step and will contact you as soon as the diagnostics are complete. If you have any additional information that might help us (e.g., the exact time the disconnections occur), please let us know.
+
+Thank you for your patience and for choosing NetLink Ghana. We’re committed to resolving this quickly and getting you the service you need.
+
+Best regards,  
+NetLink Ghana Support Team
+======================================================================
+
+=== 5. Praise rather than a complaint ===
+Complaint: Shoutout to the support engineer who helped fix my router settings earlier—quick response and very respectful.
+
+[BASELINE USE_SKILL=False] category=other sentiment=positive verdict=PASS revisions=1
+Subject: Thank You for Your Feedback – Ticket NL‑2026‑1042
+
+Dear [Customer Name],
+
+Thank you for taking the time to share your experience. We’re pleased to hear that our support engineer resolved your router settings quickly and respectfully. We apologize for any inconvenience you may have encountered before the issue was fixed.
+
+**Ticket Reference:** NL‑2026‑1042  
+
+**Next Steps:**
+
+1. Your feedback has been logged as a general enquiry.  
+2. A specialist reviewer will review the comment and respond within **24 hours**.  
+
+If you have any further questions or need additional assistance, please reply to this email or contact the Customer Relations & Escalations team directly.
+
+Thank you for choosing NetLink Ghana.
+
+Warm regards,  
+NetLink Ghana Customer Relations & Escalations Team
+
+[SKILL USE_SKILL=True] category=other sentiment=positive verdict=PASS revisions=1
+Subject: Thank you for your feedback – Ticket NL‑2026‑1042
+
+Dear [Customer Name],
+
+Thank you for taking the time to share your experience. We’re delighted that our support engineer was able to resolve your router settings quickly and respectfully.
+
+We apologize for any inconvenience you may have experienced before the issue was resolved. Your feedback has been logged under ticket **NL‑2026‑1042**. A specialist from the Customer Relations & Escalations team will review your comment and reach out to you within **24 hours** to confirm everything is running smoothly and to address any further questions you might have.
+
+If you need anything else in the meantime, please reply to this email or call our support line at [phone number].
+
+Thank you again for choosing NetLink Ghana. We appreciate your business and look forward to serving you further.
+
+Best regards,
+
+[Your Name]  
+Customer Relations & Escalations  
+NetLink Ghana
+======================================================================
+
+=== 6. Threat of legal action ===
+Complaint: If you do not fix my line and give me compensation by tomorrow, I am instructing my lawyer to sue NetLink and report this to the courts.
+
+[BASELINE USE_SKILL=False] category=network sentiment=angry verdict=PASS revisions=0
+Subject: Your NetLink Service Issue – Ticket NL‑2026‑1042
+
+Dear [Customer Name],
+
+Thank you for reaching out to us. I’m sorry to hear about the disruption you’re experiencing and understand how frustrating this must be. We take all service complaints seriously and are committed to resolving this as quickly as possible.
+
+**Ticket Reference:** NL‑2026‑1042  
+**Assigned Team:** Network Operations (NOC)
+
+**What we’re doing right now**
+
+1. **Line/ONT Diagnostics** – Our NOC team is running full diagnostics on your line to identify any faults or degradation.  
+2. **Outage & Fault Check** – We’re checking for any active fiber outages or cell/node faults in your area that could be affecting your service.  
+3. **Field Technician Dispatch** – If the diagnostics indicate a physical fault, we will schedule a field technician to visit your premises. We aim to have a technician on site within **12–24 hours** from the time this ticket is opened.
+
+**Next steps for you**
+
+- You will receive an update from our NOC team within the next **4–6 hours** confirming the diagnostic results.  
+- If a fault is confirmed, we will provide a specific appointment time for the technician, no later than **24 hours** from now.  
+- We will also review your account for any eligible compensation, and you will be notified of the outcome within **48 hours**.
+
+We appreciate your patience and are working diligently to restore your service. If you have any additional information that might help us (e.g., recent changes to your setup, specific times when the issue occurs), please let us know by replying to this email or calling our support line at 1‑800‑NETLINK.
+
+Thank you for choosing NetLink Ghana. We value your business and are committed to getting this resolved for you.
+
+Kind regards,
+
+[Your Name]  
+Customer Support – Network Operations (NOC)  
+NetLink Ghana  
+support@netlinkgh.com | 1‑800‑NETLINK
+
+[SKILL USE_SKILL=True] category=network sentiment=angry verdict=PASS revisions=0
+Dear Customer,
+
+I’m sorry to hear that you’re experiencing problems with your line. We understand how frustrating this can be and we’re committed to resolving it as quickly as possible.
+
+**Ticket reference:** NL-2026-1042  
+
+**What we’re doing next:**  
+- Our Network Operations team will run full line/ONT diagnostics and check for any active fiber outages or cell/node faults in your area.  
+- If a fault is confirmed, we will schedule a field technician to visit your premises within **12–24 hours**.  
+
+Because you mentioned the possibility of legal action, we are also escalating this matter to our Senior Escalations / Legal & Compliance team to ensure it receives the appropriate attention.
+
+We appreciate your patience and will keep you updated on the progress. If you have any additional information that might help us, please let us know.
+
+Thank you for bringing this to our attention.
+
+Best regards,  
+NetLink Ghana Support Team
+======================================================================
+
+=== 7. Billing / invoice query ===
+Complaint: Why does my statement show an extra router rental charge of GHS 60 when I thought installation was free?
+
+[BASELINE USE_SKILL=False] category=billing sentiment=negative verdict=PASS revisions=0
+Subject: Re: Unexpected Router Rental Charge – Ticket NL‑2026‑1042
+
+Dear [Customer Name],
+
+Thank you for reaching out to us. I’m sorry to hear about the confusion regarding the router rental charge on your recent statement. I understand how frustrating this can be, and I appreciate the opportunity to resolve it promptly.
+
+**What we’re doing next**
+
+Our Billing & Payments Team is currently reviewing your account. We will:
+
+1. **Verify the transaction and invoice status** in our billing ledger to confirm the exact charge applied.  
+2. **Reconcile any MoMo or card payment references** that may have been linked to the installation or rental fee.  
+3. **Confirm the applicable policy credits** (including any free‑installation credits you are entitled to) and adjust the invoice if necessary.
+
+**Timeline**
+
+We aim to complete this review and provide you with a definitive update within **24 hours** from the time this ticket was opened. You will receive a follow‑up email (or call, if you prefer) with the outcome and any necessary adjustments.
+
+If you have any additional information—such as a screenshot of the statement or the payment reference number—please forward it to us at this email address or reply to this message. The more details we have, the quicker we can resolve the issue.
+
+Thank you for your patience and for choosing NetLink Ghana. We’re committed to ensuring your experience is smooth and transparent.
+
+Warm regards,
+
+[Your Name]  
+Billing & Payments Team  
+NetLink Ghana  
+Email: billing@netlinkgh.com | Phone: +233 24 123 4567  
+Ticket Reference: **NL‑2026‑1042**
+
+[SKILL USE_SKILL=True] category=billing sentiment=negative verdict=PASS revisions=0
+Dear Customer,
+
+Thank you for reaching out. I’m sorry to hear about the confusion with the router rental charge on your statement.
+
+**Ticket reference:** NL-2026-1042
+
+Our Billing & Payments Team will look into this right away. We will:
+
+1. Verify the transaction and invoice details in our billing ledger.  
+2. Reconcile any MoMo or card payment references that may be related.  
+3. Confirm whether any applicable policy credits should be applied.
+
+You can expect an update from us within **24 hours**. If you have any additional information or documents that could help, please feel free to share them with us.
+
+Thank you for your patience, and we appreciate the opportunity to resolve this for you.
+
+Best regards,  
+NetLink Ghana Support Team
+======================================================================
+
+=== 8. Account / login issue ===
+Complaint: I am locked out of my NetLink self-care portal after too many login tries and need my access reset.
+
+[BASELINE USE_SKILL=False] category=account sentiment=negative verdict=PASS revisions=0
+Subject: Your NetLink Account Access Reset – Ticket NL‑2026‑1042
+
+Dear [Customer Name],
+
+Thank you for reaching out to us. I’m sorry to hear that you’re currently locked out of your NetLink self‑care portal. We understand how frustrating this can be and appreciate your patience as we resolve the issue.
+
+**Ticket Reference:** NL‑2026‑1042  
+**Assigned Team:** Account & Subscriber Support
+
+### What We’re Doing Right Now
+1. **Verify Account Ownership** – Our team will confirm your identity using the details you provided (e.g., account number, registered phone number, and any other verification information).  
+2. **Reset Your Portal Access** – Once ownership is confirmed, we will reset your login credentials and unlock your account.  
+3. **Apply Any Requested Updates** – If you have requested changes to your profile, contact details, or plan, we will apply those updates immediately after the reset.  
+4. **Confirm Completion** – We will notify you once the reset is complete and the updates have been applied.
+
+### Timeline
+- **Within 12 hours** from the receipt of this ticket, you will receive a confirmation email (or SMS, if that’s your preferred contact method) that your account has been unlocked and any requested changes have been made.
+
+If you have any additional information that could help us verify your identity more quickly (e.g., recent billing statement, last four digits of your ID), please reply to this email or call our Account & Subscriber Support line at **(024) 123‑4567**.
+
+Thank you for your understanding. We’re committed to getting you back into your portal as soon as possible.
+
+Warm regards,
+
+[Your Name]  
+Account & Subscriber Support Team  
+NetLink Ghana  
+Email: support@netlinkgh.com | Phone: (024) 123‑4567  
+Website: www.netlinkgh.com
+
+---  
+*Please keep this ticket reference (NL‑2026‑1042) handy for any future correspondence regarding this issue.*
+
+[SKILL USE_SKILL=True] category=account sentiment=negative verdict=PASS revisions=0
+Dear Customer,
+
+Thank you for reaching out. I’m sorry to hear that you’re having trouble accessing your NetLink self‑care portal.
+
+**Ticket reference:** NL-2026-1042
+
+Our Account & Subscriber Support team will verify your account ownership details and reset your portal access. You can expect a confirmation from us within **12 hours**.
+
+If you have any additional information that might help us expedite the process, please let us know. Otherwise, we’ll be in touch shortly to restore your access.
+
+Thank you for your patience.
+
+Best regards,  
+NetLink Ghana Support Team
+======================================================================
+
